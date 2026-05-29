@@ -1,0 +1,27 @@
+{
+  "name": "aura",
+  "version": "0.1.0",
+  "description": "Always-on AI voice companion with real-time transcription and tone-adaptive UI",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-forge make"
+  },
+  "keywords": ["electron", "ai", "voice", "transcription", "gemma"],
+  "author": "Aura",
+  "license": "MIT",
+  "dependencies": {
+    "@ricky0123/vad-web": "^0.0.19",
+    "@xenova/transformers": "^2.17.2",
+    "electron-store": "^8.2.0",
+    "openai": "^4.52.0"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "@electron-forge/cli": "^7.4.0",
+    "@electron-forge/maker-squirrel": "^7.4.0",
+    "@electron-forge/maker-zip": "^7.4.0",
+    "@electron-forge/plugin-auto-unpack-natives": "^7.4.0"
+  }
+}

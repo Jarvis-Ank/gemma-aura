@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data: https://fonts.googleapis.com https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self' http://localhost:1234 https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co;" />
+  <title>Aura</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- Grid + radial overlay handled by CSS ::before / ::after -->
+
+    <!-- ── Titlebar ──────────────────────────────────────────────────── -->
+    <div id="titlebar">
+      <div class="titlebar-left">
+        <span class="app-wordmark">Aura</span>
+        <span id="lm-status-dot" title="LM Studio: checking..."></span>
+      </div>
+      <div class="titlebar-controls">
+        <button id="btn-minimize" class="win-btn" title="Minimise">─</button>
+        <button id="btn-close" class="win-btn close" title="Hide to tray">✕</button>
+      </div>
+    </div>
+
+    <!-- ── Context strip (top scrolling transcript) ──────────────────── -->
+    <div id="context-strip-wrapper">
+      <div id="context-strip"></div>
+    </div>
+
+    <!-- ── Status label ──────────────────────────────────────────────── -->
+    <div id="status-label">Initializing_</div>
+
+    <!-- ── Waveform canvas ───────────────────────────────────────────── -->
+    <canvas id="wave-canvas"></canvas>
+
+    <!-- ── Chat panel (slides in for CHAT mode) ──────────────────────── -->
+    <div id="chat-panel">
+      <div id="user-transcript"></div>
+      <div id="ai-response"></div>
+    </div>
+
+    <!-- ── Mode badge ────────────────────────────────────────────────── -->
+    <div id="mode-badge"></div>
+
+    <!-- ── Manual input (test / fallback when mic not ready) ─────────── -->
+    <div id="input-bar">
+      <input id="text-input" type="text" placeholder="Type to test (or just speak)…" autocomplete="off" spellcheck="false" />
+      <button id="send-btn" title="Send (Enter)">↵</button>
+    </div>
+
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
